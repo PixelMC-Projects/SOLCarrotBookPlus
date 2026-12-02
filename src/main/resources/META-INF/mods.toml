@@ -7,6 +7,7 @@ clientSideOnly=true
 modId="solcarrotbookplus"
 version="1.0.0"
 displayName="SOL Carrot Book+"
+logoFile="logo.png"
 displayTest="IGNORE_ALL_VERSION"
 authors="PixelMC"
 description='''
