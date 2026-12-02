@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "cn.pixelmc.solcarrotbookplus.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "FoodBookScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

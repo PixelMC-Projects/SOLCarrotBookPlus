@@ -1,0 +1,46 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+clientSideOnly=true
+
+[[mods]]
+modId="solcarrotbookplus"
+version="1.0.0"
+displayName="SOL Carrot Book+"
+displayTest="IGNORE_ALL_VERSION"
+authors="PixelMC"
+description='''
+Upgrades Spice of Life: Carrot Edition Food Book:
+- Shows uneaten foods first, eaten foods second
+- Groups food pages cleanly by mod
+- Click (or R/U) any food item to view JEI recipes/uses and return to the same page on ESC
+- Top section bookmark tabs & Shift+flip / wheel quick navigation
+'''
+
+[[dependencies.solcarrotbookplus]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.solcarrotbookplus]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.solcarrotbookplus]]
+modId="solcarrot"
+mandatory=true
+versionRange="[1.15,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.solcarrotbookplus]]
+modId="jei"
+mandatory=false
+versionRange="[15,)"
+ordering="AFTER"
+side="CLIENT"

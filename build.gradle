@@ -1,0 +1,71 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.aliyun.com/repository/public' }
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:6.0.54'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle'
+
+version = '1.0.0'
+group = 'cn.pixelmc.solcarrotbookplus'
+base {
+    archivesName = 'solcarrot-book-plus-forge-1.20.1'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    copyIdeResources = true
+}
+
+repositories {
+    maven { name = 'AliyunPublic'; url = 'https://maven.aliyun.com/repository/public' }
+    maven { name = 'BMCLAPIForge'; url = 'https://bmclapi2.bangbang93.com/maven' }
+}
+
+repositories.configureEach { repo ->
+    if (repo instanceof MavenArtifactRepository) {
+        if (repo.url.host in ['maven.minecraftforge.net', 'libraries.minecraft.net']) {
+            repo.url = 'https://bmclapi2.bangbang93.com/maven'
+        }
+        if (repo.url.host in ['repo.maven.apache.org', 'repo1.maven.org']) {
+            repo.url = 'https://maven.aliyun.com/repository/public'
+        }
+    }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.3.33'
+    compileOnly fileTree(dir: 'references', include: '*.jar')
+    compileOnly 'org.spongepowered:mixin:0.8.5'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-proc:none']
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+                'Specification-Title'     : 'solcarrotbookplus',
+                'Specification-Vendor'    : 'PixelMC',
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.version,
+                'Implementation-Vendor'   : 'PixelMC',
+                'MixinConfigs'            : 'solcarrotbookplus.mixins.json'
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
